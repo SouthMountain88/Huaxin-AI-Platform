@@ -1,0 +1,12 @@
+[Unit]
+Description=Private V1.1 document converter
+RequiresMountsFor=/data/hx-v11-office
+[Socket]
+ListenStream=/run/hx-v11-office.sock
+SocketUser=hxapp
+SocketMode=0600
+Accept=yes
+MaxConnections=1
+RemoveOnStop=yes
+[Install]
+WantedBy=sockets.target

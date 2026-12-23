@@ -1,0 +1,47 @@
+# Explicit Phase 2-R test only. Never loaded by the standard launchers.
+profile: phase2r
+schema_version: 1
+config_version: "0.2.0-r.1"
+server_version: "0.34.0"
+ssh_host: 192.168.10.100
+bind_host: 127.0.0.1
+gateway_port: 18290
+instance_guard_port: 18294
+database:
+  port: 15434
+  name: huaxin_p2_verify
+  role: huaxin_p2_verify
+limits:
+  requests_total: 10
+  concurrent: 1
+  retries: 0
+  redirects: false
+  trust_env: false
+  estimates: false
+  key_lifetime_minutes: 15
+  ordinary_output_tokens: 64
+  thinking_output_tokens: 32
+  include_usage: true
+routes:
+  - model_id: qwen3.8-27b
+    service: huaxin-ai@llm
+    forwarded_port: 18310
+    remote_port: 8010
+    endpoint: /v1/chat/completions
+    upstream_path: /v1/chat/completions
+    max_model_len: 16384
+  - model_id: qwen3-embedding-4b
+    service: huaxin-ai@embedding
+    forwarded_port: 18311
+    remote_port: 8001
+    endpoint: /v1/embeddings
+    upstream_path: /v1/embeddings
+    max_model_len: 8192
+    expected_dimension: 2560
+  - model_id: qwen3-reranker-0.6b
+    service: huaxin-ai@reranker
+    forwarded_port: 18312
+    remote_port: 8002
+    endpoint: /v1/rerank
+    upstream_path: /rerank
+    max_model_len: 8192

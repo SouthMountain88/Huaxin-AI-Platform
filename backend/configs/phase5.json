@@ -1,0 +1,56 @@
+{
+  "profile": "phase5_real",
+  "authorization": null,
+  "host": "127.0.0.1",
+  "gateway": 18580,
+  "nginx": 18581,
+  "management": 18582,
+  "web": 18583,
+  "lease": 18584,
+  "database": {
+    "name": "huaxin_p5_verify",
+    "port": 15435
+  },
+  "location": {
+    "windows": [
+      18310,
+      18311,
+      18312
+    ],
+    "ubuntu": [
+      8010,
+      8001,
+      8002
+    ]
+  },
+  "retries": 0,
+  "estimates": false,
+  "low": {
+    "direct": 3,
+    "gateway_examples": 12,
+    "proxy": 3,
+    "web": 5,
+    "invalid": 1
+  },
+  "performance": {
+    "tiers": [
+      1,
+      5,
+      10,
+      20,
+      30
+    ],
+    "warmup": 1,
+    "waves": 2,
+    "thinking_measured": 3,
+    "deadline_seconds": 180
+  },
+  "stop": {
+    "temperature_c": 80,
+    "kv_fraction": 0.9,
+    "queue_growth_seconds": 10,
+    "stale_seconds": 10,
+    "first_text_seconds": 15,
+    "response_seconds": 45
+  }
+}

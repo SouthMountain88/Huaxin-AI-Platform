@@ -1,0 +1,145 @@
+/* HIMC • semantic palette shared by Element Plus, workspace and console */
+:root, html.dark {
+  --rail: 202px;
+  --navy: #1d286d;
+  --azure: #008fc7;
+  --action: #1155b8;
+  --blue: #1155b8;
+  --ink: #152440;
+  --body: #41546d;
+  --muted: #64748b;
+  --line: #e4eaf2;
+  --edge: #cbd7e6;
+  --canvas: #f5f8fc;
+  --surface: #fff;
+  --tint: #e7f0ff;
+  --safe: #087963;
+  --warn: #a75a14;
+  --lift: 0 8px 30px #193b7010,0 2px 5px #193b7006;
+  --el-color-primary:var(--blue);
+  --el-color-primary-light-9:var(--tint);
+  --el-color-primary-light-3:color-mix(in srgb,var(--blue),white 15%);
+  --el-color-primary-dark-2:color-mix(in srgb,var(--blue),black 12%);
+  --el-border-radius-base:9px;
+  --el-border-color:var(--edge);
+  --el-border-color-light:var(--line);
+  --el-text-color-primary:var(--ink);
+  --el-text-color-regular:var(--body);
+  --el-text-color-secondary:var(--muted);
+  --el-bg-color:var(--surface);
+  --el-bg-color-overlay:var(--surface);
+  --el-fill-color-blank:var(--surface);
+  --el-fill-color-light:var(--canvas);
+  --el-font-family:"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  background:var(--canvas);
+  color:var(--ink);
+  font-variant-numeric:tabular-nums;
+  color-scheme:light;
+}
+html.dark {
+  color-scheme:dark;
+  --blue:#8ebeff;
+  --action:#205fc6;
+  --ink:#eff5ff;
+  --body:#cfdbed;
+  --muted:#a3b4cd;
+  --surface:#172237;
+  --canvas:#10192a;
+  --tint:#223c60;
+  --line:#2d3d56;
+  --edge:#445876;
+  --safe:#53d9bb;
+  --warn:#ffbf80;
+  --lift:0 8px 24px #0002;
+}
+.himc{display:inline-block;object-fit:contain;flex:none}
+.dark .himc{background:white;padding:3px;border-radius:5px}
+:where(button,a,summary,input):focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+*{scrollbar-width:thin;scrollbar-color:var(--edge) transparent}
+.shell aside,.top,.panel,.seg,.workspace .main{background:var(--surface)}
+.shell aside{padding:0 13px}
+.shell.workspace .main{background:var(--canvas)}
+.brand{padding:18px 10px;gap:13px}
+.brand b{font-size:21px;letter-spacing:0}
+.brand small{font-size:10px;letter-spacing:2.6px;font-weight:600}
+nav small{margin:20px 14px 12px;color:var(--muted);font-size:12px}
+nav a,.workspace nav a{height:43px;margin:5px 0;color:var(--body);border-radius:10px;gap:12px;padding:0 13px}
+nav a:hover{background:var(--canvas)}
+nav a.router-link-active,.seg .chosen,.avatar{background:var(--tint);color:var(--blue)}
+.sidefoot{padding:20px 12px}
+.top{padding:0 clamp(16px,2vw,34px)}
+.top .crumb{font-weight:600}
+.crumb span,.crumb em{color:var(--muted);font-weight:400}
+.top .appearance{background:none;border:0;display:grid;place-items:center;color:var(--body);font-size:18px;width:34px;height:34px;border-radius:50%}
+.appearance:hover,.account:hover{background:var(--canvas)}
+.account{border-radius:22px;padding-right:8px}
+.account b{font-weight:500}
+.session-state{color:var(--safe)}
+.mock-label{background:var(--canvas);color:var(--muted)}
+.page-head{margin:1px 0 22px}
+.page-head h1{font-size:25px;letter-spacing:-.45px}
+.page-head p{font-size:13px}
+.panel{box-shadow:0 2px 4px #16355e04;border-radius:15px}
+.toolbar{padding:17px 20px;gap:10px}
+.el-button--primary:not(.is-link,.is-text,.is-plain,.is-disabled){background:var(--action);border-color:var(--action);color:white}
+.el-button--primary:hover:not(.is-disabled){filter:brightness(1.1)}
+.el-button:not(.is-link,.is-text,.el-button--small){min-height:35px}
+.el-input__wrapper,.el-select__wrapper{min-height:35px}
+.el-dialog,.el-message-box,.el-popper.is-light{border-radius:14px}
+.el-dialog{max-height:90dvh;overflow:auto;margin-block:5dvh}
+.el-message-box{max-height:94dvh;overflow:auto}
+.el-drawer__header{color:var(--ink);padding-bottom:18px;border-bottom:1px solid var(--line)}
+.el-dropdown-menu{padding:5px;border-radius:12px}
+.el-dropdown-menu__item{border-radius:7px;padding:8px 14px}
+.el-tag{font-weight:500;border-radius:6px}
+.el-table{--el-table-header-bg-color:var(--canvas);--el-table-border-color:var(--line);--el-table-header-text-color:var(--body);--el-table-row-hover-bg-color:var(--canvas);max-width:100%}
+.el-table .el-table__cell{padding:12px 0}
+.el-table th.el-table__cell{font-weight:600}
+.el-table .cell{line-height:1.6}
+.el-table__empty-text{color:var(--muted);padding:28px 0}
+.el-pagination{max-width:100%;overflow:auto;flex-wrap:wrap;gap:4px}
+.kpi span,.seg button,.device small,.model-card small{color:var(--body)}
+.kpi .el-icon{padding:5px;border-radius:8px;box-sizing:content-box;background:var(--tint)}
+.kpi strong{font-weight:600;letter-spacing:-.3px}
+.device .assigned{font-weight:600;color:var(--blue)}
+.reserved .assigned{color:var(--muted)}
+.track{background:var(--line);height:6px}
+.device .readings{border-top:1px solid var(--line);padding-top:14px}
+.device .readings>div:not(:first-child){text-align:right}
+.device .readings b{font-size:15px;font-weight:600}
+.host b{font-weight:600}
+.quota-meter{display:block;width:100%;height:5px;border:0;margin-top:11px;accent-color:var(--blue)}
+.quota-meter::-webkit-progress-bar{background:var(--line);border-radius:6px}
+.quota-meter::-webkit-progress-value{background:var(--blue);border-radius:6px}
+.guide .sample pre{line-height:1.75;tab-size:2}
+.el-dialog .el-form-item__content,.el-drawer .el-form-item__content{min-width:0}
+@media(max-width:800px){
+  .page-head h1{font-size:22px}
+  .page-head{gap:10px}
+  .panel-head,.toolbar{padding:14px}
+  .el-dialog{padding:15px}
+  .content{padding:16px 12px 32px}
+  .top .account small{display:none}
+  .kpi{padding:14px}
+}
+@media(max-width:550px){
+  .shell .top{gap:6px;padding:0 10px}
+  .top .crumb{white-space:nowrap;font-size:13px}
+  .account{padding:0;gap:3px}
+  .switch{font-size:12px}
+  .page-head p{overflow-wrap:anywhere}
+  .content .panel{max-width:100%}
+  .el-descriptions__body{overflow:auto}
+  .el-message{max-width:96vw}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+/* Keep narrow screens scrollable without a wide pinned action strip. */
+@media(max-width:650px){
+  .el-table .el-table-fixed-column--right{position:static!important}
+  .el-table .el-table-fixed-column--right:before{display:none}
+  .el-table .el-scrollbar__bar.is-horizontal{display:block;opacity:.9}
+}
+html.dark .el-button.is-link:not(.el-button--primary,.el-button--danger){color:var(--body)}
+html.dark .el-button.is-link.is-disabled{color:var(--muted)}
+html.dark .el-input__inner::placeholder{color:var(--muted)}

@@ -1,0 +1,9 @@
+{
+  "version": "P5-FINAL-RC5",
+  "endpoint": "/api/v1/admin/settings",
+  "requires": "new empty tenant, bootstrap admin only, unchanged migration defaults, If-Match from GET",
+  "expected_seed": 4096,
+  "fresh_database_only": {"default_max_output_tokens": 16384},
+  "existing_database": "no automatic writes; preserve system, account and key overrides",
+  "employee_create_quota_if_unset_on_reviewed_legacy_system": {"max_output_tokens": 16384}
+}

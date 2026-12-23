@@ -1,0 +1,38 @@
+fastapi>=0.120,<1
+uvicorn>=0.38,<1
+pydantic>=2.12,<3
+pydantic-settings>=2.11,<3
+SQLAlchemy>=2.0.44,<2.1
+alembic>=1.17,<2
+psycopg[binary]>=3.2.12,<4
+argon2-cffi>=25.1,<26
+PyYAML>=6.0.3,<7
+httpx>=0.28,<1
+pytest>=9,<10
+ruff>=0.14,<1
+
+tzdata>=2025.2
+
+# Local SDK contract tests only
+openai==2.14.0
+
+psutil==7.2.2
+nvidia-ml-py==13.620.70
+python-multipart==0.0.36
+pillow==12.2.0
+defusedxml==0.7.1
+pypdfium2==5.15.2
+reportlab==5.0.0
+python-docx==1.2.0
+openpyxl==3.1.5
+lxml==6.2.1
+et-xmlfile==2.0.0
+winrt-runtime==4.2.1 ; sys_platform == "win32"
+winrt-Windows.Media.Ocr==4!10.0.28000.3231 ; sys_platform == "win32"
+winrt-Windows.Graphics.Imaging==4!10.0.28000.3231 ; sys_platform == "win32"
+winrt-Windows.Storage.Streams==4!10.0.28000.3231 ; sys_platform == "win32"
+winrt-Windows.Foundation==4!10.0.28000.3231 ; sys_platform == "win32"
+winrt-Windows.Foundation.Collections==4!10.0.28000.3231 ; sys_platform == "win32"
+winrt-Windows.Globalization==4!10.0.28000.3231 ; sys_platform == "win32"
+python-pptx==1.0.2
+xlsxwriter==3.2.9

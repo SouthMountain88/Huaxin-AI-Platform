@@ -1,0 +1,30 @@
+[Unit]
+Description=One isolated V1.1 document conversion
+[Service]
+RootDirectory=/data/hx-v11-office/root
+ExecStart=/usr/local/bin/python3.12 -I -B /worker.py
+StandardInput=socket
+StandardOutput=null
+StandardError=journal
+User=hxconvert
+PrivateNetwork=yes
+PrivateDevices=yes
+MountAPIVFS=yes
+RestrictAddressFamilies=AF_UNIX
+ProtectSystem=strict
+ProtectHome=yes
+TemporaryFileSystem=/tmp:rw,nosuid,nodev,noexec,size=256M,mode=1777
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+RestrictSUIDSGID=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+CPUQuota=200%
+MemoryMax=1G
+MemorySwapMax=0
+TasksMax=100
+RuntimeMaxSec=35
+TimeoutStopSec=2
+KillMode=control-group
+LimitCORE=0

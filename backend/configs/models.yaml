@@ -1,0 +1,75 @@
+# 本机独立 Mock 专用。GPU 与能力为登记/历史值，未对接真实服务。
+profile: local_mock
+schema_version: 1
+config_version: "0.2.0-offline.1"
+models:
+  - model_id: qwen3.8-27b
+    display_name: Qwen3.8-27B-FP8
+    deployment: internal
+    model_type: llm
+    gpu_indices: [0, 1]
+    supported_parameters: [model, messages, stream, temperature, top_p, max_tokens, n, stream_options, chat_template_kwargs]
+    service_ref: huaxin-ai@llm
+    endpoint: /v1/chat/completions
+    upstream_base_url: http://127.0.0.1:18210
+    upstream_path: /offline/chat
+    health_path: /offline/health
+    max_body_bytes: 131072
+    max_input_bytes: 65536
+    max_response_bytes: 1048576
+    max_context_tokens: 16384
+    max_output_tokens: 16384
+    allowed_roles: [system, user, assistant]
+    content_types: [text]
+    temperature: {min: 0.0, max: 2.0, default: 0.7}
+    top_p: {min: 0.01, max: 1.0, default: 0.9}
+    supports_stream: true
+    supports_usage: true
+    thinking: {allow_explicit: true, parameter: chat_template_kwargs.enable_thinking, default: false}
+    tokenizer: {implementation: mock_pair_v1, name: qwen3.8-27b, version: "0.2.0-offline.1"}
+    connect_timeout_seconds: 3
+    read_timeout_seconds: 30
+    total_timeout_seconds: 90
+
+  - model_id: qwen3-embedding-4b
+    display_name: Qwen3-Embedding-4B
+    model_type: embedding
+    gpu_indices: [2]
+    supported_parameters: [model, input]
+    max_context_tokens: 8192
+    service_ref: huaxin-ai@embedding
+    endpoint: /v1/embeddings
+    upstream_base_url: http://127.0.0.1:18210
+    upstream_path: /offline/embed
+    health_path: /offline/health
+    max_body_bytes: 131072
+    max_input_bytes: 65536
+    max_response_bytes: 4194304
+    max_batch_size: 32
+    embedding_dimension: 2560
+    tokenizer: {implementation: mock_pair_v1, name: qwen3-embedding-4b, version: "0.2.0-offline.1"}
+    connect_timeout_seconds: 3
+    read_timeout_seconds: 15
+    total_timeout_seconds: 30
+
+  - model_id: qwen3-reranker-0.6b
+    display_name: Qwen3-Reranker-0.6B
+    model_type: reranker
+    gpu_indices: [2]
+    supported_parameters: [model, query, documents, top_n]
+    max_context_tokens: 8192
+    service_ref: huaxin-ai@reranker
+    endpoint: /v1/rerank
+    upstream_base_url: http://127.0.0.1:18210
+    upstream_path: /offline/rank
+    health_path: /offline/health
+    max_body_bytes: 131072
+    max_input_bytes: 65536
+    max_response_bytes: 65536
+    max_batch_size: 32
+    max_top_n: 16
+    default_top_n: 5
+    tokenizer: {implementation: mock_pair_v1, name: qwen3-reranker-0.6b, version: "0.2.0-offline.1"}
+    connect_timeout_seconds: 3
+    read_timeout_seconds: 15
+    total_timeout_seconds: 30

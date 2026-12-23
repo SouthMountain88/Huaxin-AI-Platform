@@ -1,0 +1,8 @@
+{
+  "parallel": 1,
+  "per_user": 1,
+  "waiting": 4,
+  "wait_seconds": 30,
+  "seconds": 240,
+  "memory_mb": 512
+}
